@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (['localhost', '127.0.0.1'].includes(window.location.hostname)) return;
 
         try {
-            discoveryModulePromise ||= import('./config.js');
+            discoveryModulePromise ||= import('./config.js?v=20261219-5');
             const discoveryModule = await discoveryModulePromise;
             await discoveryModule.incrementGlobalDiscoveryCount();
         } catch (error) {
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
-            discoveryModulePromise ||= import('./config.js');
+            discoveryModulePromise ||= import('./config.js?v=20261219-5');
             const discoveryModule = await discoveryModulePromise;
             await discoveryModule.incrementSectionView(category, item);
         } catch (error) {

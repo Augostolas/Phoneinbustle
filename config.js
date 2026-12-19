@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js';
-import { getDatabase, ref, runTransaction } from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js';
+import { getDatabase, increment, ref, update } from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyDvIMKGsRpzhYC3TloMlmfaPEnTQefUYVU",
@@ -27,7 +27,7 @@ export async function incrementGlobalDiscoveryCount() {
     if (!db) return;
 
     try {
-        await runTransaction(ref(db, 'discoveries/global_count'), current => (current || 0) + 1);
+        await update(ref(db), { 'discoveries/global_count': increment(1) });
     } catch (error) {
         console.warn('Could not update the global discovery count.', error);
     }
@@ -41,7 +41,7 @@ export async function incrementSectionView(category, item) {
     if (!safeCategory || !safeItem) return;
 
     try {
-        await runTransaction(ref(db, `analytics/views/${safeCategory}/${safeItem}`), current => (current || 0) + 1);
+        await update(ref(db), { [`analytics/views/${safeCategory}/${safeItem}`]: increment(1) });
     } catch (error) {
         console.warn('Could not update section view count.', error);
     }
