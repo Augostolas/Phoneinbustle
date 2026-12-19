@@ -4,7 +4,7 @@ import { getDatabase, ref, runTransaction } from 'https://www.gstatic.com/fireba
 const firebaseConfig = {
     apiKey: "AIzaSyDvIMKGsRpzhYC3TloMlmfaPEnTQefUYVU",
     authDomain: "agst-77e17.firebaseapp.com",
-    databaseURL: "https://agst-77e17.firebaseio.com",
+    databaseURL: "https://agst-77e17-default-rtdb.firebaseio.com",
     projectId: "agst-77e17",
     storageBucket: "agst-77e17.firebasestorage.app",
     messagingSenderId: "799641000027",
