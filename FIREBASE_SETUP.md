@@ -18,6 +18,16 @@ The portfolio increments `discoveries/global_count` whenever a visitor finds an 
         ".read": false,
         ".write": "newData.isNumber() && newData.val() == (data.exists() ? data.val() + 1 : 1)"
       }
+    },
+    "analytics": {
+      "views": {
+        "$category": {
+          "$item": {
+            ".read": false,
+            ".write": "newData.isNumber() && newData.val() == (data.exists() ? data.val() + 1 : 1)"
+          }
+        }
+      }
     }
   }
 }

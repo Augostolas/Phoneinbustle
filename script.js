@@ -186,6 +186,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    async function trackView(category, item) {
+        if (['localhost', '127.0.0.1'].includes(window.location.hostname)) return;
+
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', 'section_view', {
+                category,
+                item
+            });
+        }
+
+        try {
+            discoveryModulePromise ||= import('./config.js');
+            const discoveryModule = await discoveryModulePromise;
+            await discoveryModule.incrementSectionView(category, item);
+        } catch (error) {
+            console.warn('Section view tracking is unavailable.', error);
+        }
+    }
+
     function markEasterEggFound(name) {
         if (!easterEggsFound[name]) {
             easterEggsFound[name] = true;
@@ -831,6 +850,7 @@ ${renderTabs('prices')}
         if (view === 'prices') state.activePriceItem = 'work-arrangements';
         setAppOutput(views[view]());
         announce(`${view[0].toUpperCase()}${view.slice(1)} section loaded.`);
+        trackView('tab', view);
 
         if (focusTab) {
             requestAnimationFrame(() => document.getElementById(`tab-${view}`)?.focus());
@@ -859,6 +879,8 @@ ${renderTabs('prices')}
         imageLightbox.setAttribute('aria-hidden', 'false');
         document.body.classList.add('lightbox-open');
         lightboxClose?.focus();
+        const proof = pricingCases[caseKey].proofs[index];
+        trackView('proof', `${caseKey}-${proof?.step || index + 1}`);
     }
 
     function closeLightbox() {
@@ -916,6 +938,7 @@ ${renderTabs('prices')}
             state.activeFolder = folderButton.dataset.folder;
             setAppOutput(renderProjects(state.activeFolder));
             announce(`${folders[state.activeFolder].title} folder opened.`);
+            trackView('folder', state.activeFolder);
             requestAnimationFrame(() => document.querySelector(`[data-folder="${state.activeFolder}"]`)?.focus());
             return;
         }
@@ -929,6 +952,7 @@ ${renderTabs('prices')}
                 setAppOutput(renderPrices(state.activePriceItem));
                 const label = targetItem === 'work-arrangements' ? 'Work Arrangements' : pricingCases[targetItem].sidebarLabel;
                 announce(`${label} opened.`);
+                trackView('prices', targetItem);
                 requestAnimationFrame(() => document.querySelector(`[data-price-item="${state.activePriceItem}"]`)?.focus());
             }
             return;

@@ -32,3 +32,17 @@ export async function incrementGlobalDiscoveryCount() {
         console.warn('Could not update the global discovery count.', error);
     }
 }
+
+export async function incrementSectionView(category, item) {
+    if (!db) return;
+
+    const safeCategory = String(category || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    const safeItem = String(item || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    if (!safeCategory || !safeItem) return;
+
+    try {
+        await runTransaction(ref(db, `analytics/views/${safeCategory}/${safeItem}`), current => (current || 0) + 1);
+    } catch (error) {
+        console.warn('Could not update section view count.', error);
+    }
+}
