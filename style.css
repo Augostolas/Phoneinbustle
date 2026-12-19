@@ -269,6 +269,12 @@ body.geedorah-mode .crt-overlay {
     filter: drop-shadow(0 0 4px rgba(220, 220, 220, 0.35));
 }
 
+.folder-row:not(.animating-folder):hover .folder-icon,
+.folder-row:not(.animating-folder).active .folder-icon {
+    background-color: #000;
+    filter: none;
+}
+
 .file-list {
     padding: 8px 10px;
 }
@@ -403,6 +409,236 @@ body.admin-rgb-wave .theme-icon {
 
 .pricing-folder {
     cursor: default;
+}
+
+.pricing-sidebar-divider {
+    margin: 12px 0 6px;
+    padding: 4px 2px;
+    border-top: 1px dashed var(--term-green-dim);
+    color: var(--term-green-dim);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+}
+
+.pricing-case .price-case-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 14px;
+    border-bottom: 1px dashed var(--term-green-dim);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+}
+
+.pricing-case .price-case-header h2 {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.price-case-rate {
+    border: 1px solid var(--term-green-bright);
+    background: color-mix(in srgb, var(--term-green-bright) 12%, transparent);
+    color: var(--term-green-bright);
+    padding: 4px 11px;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.price-case-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    border: 1px solid var(--term-green-dim);
+    border-left: 3px solid var(--term-green-bright);
+    background: color-mix(in srgb, var(--term-green-bright) 6%, transparent);
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: var(--term-green);
+}
+
+.price-case-specs > div {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.price-case-specs .spec-label {
+    color: var(--term-green-bright);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+}
+
+.price-proof-hint {
+    color: var(--term-green-dim);
+    font-size: 0.78rem;
+    font-weight: 400;
+}
+
+.price-proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.price-proof-card {
+    appearance: none;
+    background: #000;
+    cursor: zoom-in;
+    text-align: left;
+    align-content: start;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.protected-img,
+.lightbox-stage img {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+}
+
+body.lightbox-open {
+    overflow: hidden;
+}
+
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(52, 54, 58, 0.84);
+    backdrop-filter: blur(2px);
+}
+
+.image-lightbox[hidden] {
+    display: none;
+}
+
+.lightbox-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(1040px, 100%);
+    max-height: 92vh;
+    padding: 12px;
+    border: 1px solid var(--term-green-dim);
+    background: var(--bg-color);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--term-green-dim);
+}
+
+.lightbox-caption {
+    color: var(--term-green-bright);
+    font-size: 0.88rem;
+}
+
+.lightbox-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.lightbox-btn {
+    appearance: none;
+    min-width: 34px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid var(--term-green-dim);
+    background: transparent;
+    color: var(--term-green-bright);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.lightbox-btn:hover:not(:disabled),
+.lightbox-btn:focus-visible {
+    border-color: var(--term-green-bright);
+    background: var(--term-green-bright);
+    color: var(--bg-color);
+    outline: none;
+}
+
+.lightbox-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.lightbox-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    overflow: hidden;
+    background: #111;
+    border: 1px solid rgba(0, 255, 102, 0.22);
+}
+
+.lightbox-stage img {
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+}
+
+.lightbox-desc {
+    color: var(--term-green);
+    font-size: 0.86rem;
+    line-height: 1.4;
+}
+
+.price-proof-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--term-green-dim);
+}
+
+.price-proof-step {
+    color: var(--term-green-bright);
+}
+
+.price-proof-tag {
+    border: 1px solid var(--term-green-dim);
+    color: var(--term-green-bright);
+    padding: 1px 5px;
+    letter-spacing: 0.06em;
+}
+
+.price-proof-date {
+    margin-left: auto;
+}
+
+.price-verification-note {
+    margin-top: 16px;
+    margin-bottom: 0;
+    padding-top: 10px;
+    border-top: 1px dashed var(--term-green-dim);
+    color: var(--term-green-dim);
+    font-size: 0.8rem;
 }
 
 .pricing-document {

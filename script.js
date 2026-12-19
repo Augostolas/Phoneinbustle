@@ -8,6 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const geedorahFlash = document.getElementById('geedorahFlash');
     const audioToggle = document.getElementById('audioToggle');
     const appStatus = document.getElementById('appStatus');
+    const imageLightbox = document.getElementById('imageLightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    const lightboxClose = document.getElementById('lightboxClose');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const easterEggsFound = {
         matrix: false,
@@ -33,6 +39,9 @@ document.addEventListener('DOMContentLoaded', () => {
         historyIndex: 0,
         activeTab: 'projects',
         activeFolder: null,
+        activePriceItem: 'work-arrangements',
+        lightboxCase: null,
+        lightboxIndex: 0,
         matrixActive: false,
         matrixFrame: null,
         matrixLastFrame: 0,
@@ -330,22 +339,194 @@ ${renderTabs('contact')}
 </section>`;
     }
 
-    function renderPrices() {
+    const pricingCases = {
+        'case-01': {
+            sidebarLabel: 'Case 01',
+            sidebarMeta: 'Weekly',
+            pathLabel: 'CASE_001',
+            title: 'CASE_001 // Map Revamp 1',
+            rate: '$200 USD / week',
+            workType: 'Weekly',
+            type: 'Building',
+            proofs: [
+                {
+                    step: '01',
+                    tag: 'NEGOTIATION',
+                    date: '11/10/2026',
+                    src: 'assets/prices/case-01/01-agreement.jpg'
+                },
+                {
+                    step: '02',
+                    tag: 'PAYMENT',
+                    date: '11/10/2026',
+                    src: 'assets/prices/case-01/02-paypal-proof.jpg'
+                },
+                {
+                    step: '03',
+                    tag: 'CONTENT',
+                    date: '11/10/2026',
+                    src: 'assets/prices/case-01/03-map-before.jpg'
+                },
+                {
+                    step: '04',
+                    tag: 'CONTENT',
+                    date: '12/10/2026',
+                    src: 'assets/prices/case-01/04-lighting-options.jpg'
+                },
+                {
+                    step: '05',
+                    tag: 'CONTENT',
+                    date: '12/10/2026',
+                    src: 'assets/prices/case-01/05-sidewalks-layout.jpg'
+                },
+                {
+                    step: '06',
+                    tag: 'CONTENT',
+                    date: '13/10/2026',
+                    src: 'assets/prices/case-01/06-zone-roadmap.jpg'
+                }
+            ]
+        },
+        'case-02': {
+            sidebarLabel: 'Case 02',
+            sidebarMeta: 'Task',
+            pathLabel: 'CASE_002',
+            title: 'CASE_002 // Task',
+            rate: '8,000 Robux (+ tax)',
+            workType: 'Task',
+            type: 'Scripting',
+            proofs: [
+                {
+                    step: '01',
+                    tag: 'NEGOTIATION',
+                    date: '09/11/2026',
+                    src: 'assets/prices/case-02/01-quote-scope.jpg'
+                },
+                {
+                    step: '02',
+                    tag: 'CONTENT',
+                    date: '10/11/2026',
+                    src: 'assets/prices/case-02/02-demo-approval.jpg'
+                },
+                {
+                    step: '03',
+                    tag: 'PAYMENT',
+                    date: '10–11/11/2026',
+                    src: 'assets/prices/case-02/03-gamepass-delivery.jpg'
+                }
+            ]
+        },
+        'case-03': {
+            sidebarLabel: 'Case 03',
+            sidebarMeta: 'Hourly',
+            pathLabel: 'CASE_003',
+            title: 'CASE_003 // Map Revamp 2',
+            rate: '$27 USD / hour',
+            workType: 'Paid hours',
+            type: 'Building',
+            proofs: [
+                {
+                    step: '01',
+                    tag: 'NEGOTIATION',
+                    date: '27/09/2026',
+                    src: 'assets/prices/case-03/01-initial-offer.jpg'
+                },
+                {
+                    step: '02',
+                    tag: 'NEGOTIATION',
+                    date: '28/09/2026',
+                    src: 'assets/prices/case-03/02-build-test-brief.jpg'
+                },
+                {
+                    step: '03',
+                    tag: 'CONTENT',
+                    date: '28–29/09/2026',
+                    src: 'assets/prices/case-03/03-build-test-result.jpg'
+                },
+                {
+                    step: '04',
+                    tag: 'NEGOTIATION',
+                    date: '02/10/2026',
+                    src: 'assets/prices/case-03/04-creative-freedom.jpg'
+                },
+                {
+                    step: '05',
+                    tag: 'NEGOTIATION',
+                    date: '02/10/2026',
+                    src: 'assets/prices/case-03/05-hourly-proposal.jpg'
+                },
+                {
+                    step: '06',
+                    tag: 'NEGOTIATION',
+                    date: '02/10/2026',
+                    src: 'assets/prices/case-03/06-hourly-rate.jpg'
+                },
+                {
+                    step: '07',
+                    tag: 'CONTENT',
+                    date: '02/10/2026',
+                    src: 'assets/prices/case-03/07-clock-in-layout.jpg'
+                },
+                {
+                    step: '08',
+                    tag: 'CONTENT',
+                    date: '02/10/2026',
+                    src: 'assets/prices/case-03/08-ceiling-notes.jpg'
+                },
+                {
+                    step: '09',
+                    tag: 'CONTENT',
+                    date: '02/10/2026',
+                    src: 'assets/prices/case-03/09-pipe-effect.jpg'
+                },
+                {
+                    step: '10',
+                    tag: 'CONTENT',
+                    date: '02–03/10/2026',
+                    src: 'assets/prices/case-03/10-room-update.jpg'
+                }
+            ]
+        }
+    };
+
+    function renderPricingCase(caseKey) {
+        const entry = pricingCases[caseKey];
+        if (!entry) return '';
+
+        const proofCards = entry.proofs.map((proof, index) => `
+            <button type="button" class="preview-card price-proof-card" data-proof-case="${escapeHTML(caseKey)}" data-proof-index="${index}" aria-label="Open preview: ${escapeHTML(proof.tag)} ${escapeHTML(proof.step)}">
+                <div class="price-proof-meta">
+                    <span class="price-proof-step">#${escapeHTML(proof.step)}</span>
+                    <span class="price-proof-tag">${escapeHTML(proof.tag)}</span>
+                    <span class="price-proof-date">${escapeHTML(proof.date)}</span>
+                </div>
+                <img class="protected-img" src="${escapeHTML(proof.src)}" alt="${escapeHTML(entry.title)} - ${escapeHTML(proof.tag)}" loading="lazy" decoding="async" draggable="false">
+            </button>
+        `).join('');
+
         return `
-${renderTabs('prices')}
-<section class="view-panel" id="view-panel" role="tabpanel" aria-labelledby="tab-prices" tabindex="0">
-<div class="file-manager prices-file-manager">
-    <div class="fm-toolbar">
-        <span>C:\\PORTFOLIO\\PRICES</span>
-        <span>1 item(s)</span>
-    </div>
-    <div class="fm-grid">
-        <div class="folder-list">
-            <div class="folder-row active pricing-folder">
-                <span class="folder-icon theme-icon" aria-hidden="true"></span>
-                <span>Work Arrangements</span>
+        <article class="file-list pricing-document pricing-case">
+            <div class="price-case-header">
+                <h2>${escapeHTML(entry.title)}</h2>
+                <span class="price-case-rate">${escapeHTML(entry.rate)}</span>
             </div>
-        </div>
+
+            <div class="price-case-specs">
+                <div><span class="spec-label">WORK TYPE:</span> ${escapeHTML(entry.workType)}</div>
+                <div><span class="spec-label">TYPE:</span> ${escapeHTML(entry.type)}</div>
+            </div>
+
+            <h3>&gt; Proofs &amp; Timeline (${entry.proofs.length}) <span class="price-proof-hint">[click to enlarge]</span></h3>
+            <div class="price-proof-grid">
+                ${proofCards}
+            </div>
+
+            <p class="price-verification-note">I blurred out personal info for privacy. If you wanna see the full Discord/PayPal proof live, just ask for a screenshare.</p>
+        </article>`;
+    }
+
+    function renderPricingWorkArrangements() {
+        return `
         <article class="file-list pricing-document">
             <h2>Payment &amp; Work Arrangements</h2>
             <p>I have diversified methods when it comes to payment and work arrangements.</p>
@@ -385,7 +566,44 @@ ${renderTabs('prices')}
             <h3>3. Upfront payments</h3>
             <p>This is one of the most beneficial methods and usually connects with the first one.</p>
             <p>The difference is that, in this case, it is not closed around a predefined period of time. The price is determined based on a specific goal, along with a shorter delivery time and some possible benefits.</p>
-        </article>
+        </article>`;
+    }
+
+    function renderPrices(activeItem = state.activePriceItem || 'work-arrangements') {
+        const isValidCase = Boolean(pricingCases[activeItem]);
+        const currentKey = isValidCase ? activeItem : 'work-arrangements';
+        const selectedCase = isValidCase ? pricingCases[currentKey] : null;
+        const toolbarPath = selectedCase
+            ? `C:\\PORTFOLIO\\PRICES\\${selectedCase.pathLabel}`
+            : 'C:\\PORTFOLIO\\PRICES\\WORK_ARRANGEMENTS';
+        const itemCount = selectedCase ? selectedCase.proofs.length : 1;
+
+        const caseRows = Object.entries(pricingCases).map(([key, item]) => `
+            <button class="folder-row ${currentKey === key ? 'active' : ''}" data-price-item="${key}">
+                <span class="folder-icon theme-icon" aria-hidden="true"></span>
+                <span class="folder-title">${escapeHTML(item.sidebarLabel)}</span>
+                <span class="folder-experience">${escapeHTML(item.sidebarMeta)}</span>
+            </button>
+        `).join('');
+
+        return `
+${renderTabs('prices')}
+<section class="view-panel" id="view-panel" role="tabpanel" aria-labelledby="tab-prices" tabindex="0">
+<div class="file-manager prices-file-manager">
+    <div class="fm-toolbar">
+        <span>${toolbarPath}</span>
+        <span>${itemCount} item(s)</span>
+    </div>
+    <div class="fm-grid">
+        <div class="folder-list">
+            <button class="folder-row ${currentKey === 'work-arrangements' ? 'active' : ''}" data-price-item="work-arrangements">
+                <span class="folder-icon theme-icon" aria-hidden="true"></span>
+                <span class="folder-title">Work Arrangements</span>
+            </button>
+            <div class="pricing-sidebar-divider" aria-hidden="true">DEAL EXAMPLES</div>
+            ${caseRows}
+        </div>
+        ${selectedCase ? renderPricingCase(currentKey) : renderPricingWorkArrangements()}
     </div>
 </div>
 </section>`;
@@ -610,6 +828,7 @@ ${renderTabs('prices')}
         if (!views[view]) return;
         state.activeTab = view;
         state.activeFolder = null;
+        if (view === 'prices') state.activePriceItem = 'work-arrangements';
         setAppOutput(views[view]());
         announce(`${view[0].toUpperCase()}${view.slice(1)} section loaded.`);
 
@@ -618,7 +837,73 @@ ${renderTabs('prices')}
         }
     }
 
+    function updateLightbox() {
+        const entry = state.lightboxCase ? pricingCases[state.lightboxCase] : null;
+        if (!entry || !imageLightbox) return;
+        const proof = entry.proofs[state.lightboxIndex];
+        if (!proof) return;
+
+        lightboxImage.src = proof.src;
+        lightboxImage.alt = `${entry.title} - ${proof.tag}`;
+        lightboxCaption.textContent = `#${proof.step} [${proof.tag}] · ${proof.date} (${state.lightboxIndex + 1}/${entry.proofs.length})`;
+        if (lightboxPrev) lightboxPrev.disabled = entry.proofs.length <= 1;
+        if (lightboxNext) lightboxNext.disabled = entry.proofs.length <= 1;
+    }
+
+    function openLightbox(caseKey, index) {
+        if (!pricingCases[caseKey] || !imageLightbox) return;
+        state.lightboxCase = caseKey;
+        state.lightboxIndex = index;
+        updateLightbox();
+        imageLightbox.hidden = false;
+        imageLightbox.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('lightbox-open');
+        lightboxClose?.focus();
+    }
+
+    function closeLightbox() {
+        if (!imageLightbox || imageLightbox.hidden) return;
+        const prevCase = state.lightboxCase;
+        const prevIndex = state.lightboxIndex;
+        imageLightbox.hidden = true;
+        imageLightbox.setAttribute('aria-hidden', 'true');
+        lightboxImage.src = '';
+        document.body.classList.remove('lightbox-open');
+        state.lightboxCase = null;
+        if (prevCase !== null) {
+            document.querySelector(`[data-proof-case="${prevCase}"][data-proof-index="${prevIndex}"]`)?.focus();
+        }
+    }
+
+    function stepLightbox(delta) {
+        const entry = state.lightboxCase ? pricingCases[state.lightboxCase] : null;
+        if (!entry || entry.proofs.length <= 1) return;
+        state.lightboxIndex = (state.lightboxIndex + delta + entry.proofs.length) % entry.proofs.length;
+        updateLightbox();
+    }
+
     document.addEventListener('click', event => {
+        const proofButton = event.target.closest('[data-proof-case]');
+        if (proofButton) {
+            openLightbox(proofButton.dataset.proofCase, Number(proofButton.dataset.proofIndex) || 0);
+            return;
+        }
+
+        if (event.target === imageLightbox || event.target === lightboxClose) {
+            closeLightbox();
+            return;
+        }
+
+        if (event.target === lightboxPrev) {
+            stepLightbox(-1);
+            return;
+        }
+
+        if (event.target === lightboxNext) {
+            stepLightbox(1);
+            return;
+        }
+
         const tabButton = event.target.closest('[data-view]');
         if (tabButton) {
             switchView(tabButton.dataset.view, true);
@@ -635,6 +920,20 @@ ${renderTabs('prices')}
             return;
         }
 
+        const priceButton = event.target.closest('[data-price-item]');
+        if (priceButton) {
+            const targetItem = priceButton.dataset.priceItem;
+            if (targetItem === 'work-arrangements' || pricingCases[targetItem]) {
+                state.activeTab = 'prices';
+                state.activePriceItem = targetItem;
+                setAppOutput(renderPrices(state.activePriceItem));
+                const label = targetItem === 'work-arrangements' ? 'Work Arrangements' : pricingCases[targetItem].sidebarLabel;
+                announce(`${label} opened.`);
+                requestAnimationFrame(() => document.querySelector(`[data-price-item="${state.activePriceItem}"]`)?.focus());
+            }
+            return;
+        }
+
         if (event.target === audioToggle) {
             if (backgroundMusic.paused) startBackgroundMusic();
             else stopBackgroundMusic();
@@ -644,7 +943,33 @@ ${renderTabs('prices')}
         if (!event.target.closest('a, button, input')) cliInput.focus();
     });
 
+    document.addEventListener('contextmenu', event => {
+        if (event.target.closest('.protected-img, .price-proof-card, #imageLightbox')) {
+            event.preventDefault();
+        }
+    });
+
+    document.addEventListener('dragstart', event => {
+        if (event.target.closest('.protected-img, .price-proof-card, #imageLightbox')) {
+            event.preventDefault();
+        }
+    });
+
     document.addEventListener('keydown', event => {
+        if (imageLightbox && !imageLightbox.hidden) {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeLightbox();
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                stepLightbox(-1);
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                stepLightbox(1);
+            }
+            return;
+        }
+
         const activeTab = event.target.closest?.('[role="tab"]');
         if (!activeTab) return;
 
